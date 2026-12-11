@@ -11,3 +11,12 @@ Cuando cambie la plantilla de nginx de frappe_docker, hay que volver a sacarla d
 ## Tema: siempre el del sistema
 
 La misma línea de `sub_filter` inyecta un `<script>` que fija `localStorage.themePreference = "system"` en cada carga (pisa una elección manual vieja) y oculta con un `MutationObserver` el ítem «Tema» del menú de usuario y la fila «Modo de color» del móvil. LMS ya escucha `prefers-color-scheme` en vivo (`utils/theme.ts`). Probado con emulación CDP de `prefers-color-scheme` en dos pestañas (visor y academia): cambian a la vez, sin recargar. Sin probar: la hoja de «Modo de color» en un teléfono real. Solo está en la vía de nginx; la imagen no lo trae.
+
+## Español de la academia
+
+`weppa_marca/locale/es.po` trae las 3648 cadenas de LMS v16.7.0 en español (base: `lms/locale/es.po` de frappe/lms, 2445 cadenas; las 1203 que faltaban se tradujeron aquí; «Batch» = «grupo» en todo el archivo). Frappe v16 junta las traducciones de **todas** las apps instaladas por texto fuente, así que el .po de weppa_marca también cubre las cadenas de LMS: no hacen falta registros `Translation`. Frappe lee el `.mo`, no el `.po`: después de cambiar el .po, dentro del backend (`/home/frappe/frappe-bench`):
+
+    bench --site <sitio> execute frappe.gettext.translate.compile_translations --kwargs "{'target_app':'weppa_marca','locale':'es','force':True}"
+    bench --site <sitio> clear-cache
+
+El .mo queda en `sites/assets/locale/es/LC_MESSAGES/` (volumen compartido). Validar antes de subir: `python3 scripts/validar_po.py weppa_marca/locale/es.po` (mismos marcadores en origen y traducción, sin vacías, `msgfmt --check`).
