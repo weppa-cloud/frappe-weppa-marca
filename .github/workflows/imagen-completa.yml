@@ -15,7 +15,7 @@ permissions:
   packages: write
 env:
   IMAGEN: ghcr.io/weppa-cloud/frappe-weppa-marca-lms
-  FRAPPE_DOCKER_REF: 5f553cc
+  FRAPPE_DOCKER_REF: 5f553cca6b45e22c375e52dd7826e1b8a5252e86
 jobs:
   construir:
     runs-on: ubuntu-latest
