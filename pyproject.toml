@@ -1,0 +1,13 @@
+[project]
+name = "weppa_marca"
+authors = [{ name = "Weppa LLC" }]
+description = "Marca de Weppa (colores, tipografía y manifiesto) para la academia de Weppa, hecha con Frappe LMS."
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
