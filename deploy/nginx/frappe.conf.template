@@ -88,7 +88,8 @@ server {
 
 		# --- Weppa: agrega el <link> del CSS del ConfigMap al HTML (sub_filter no lee respuestas comprimidas) ---
 		proxy_set_header Accept-Encoding "";
-		sub_filter '</head>' '<link rel="stylesheet" href="/marca/weppa_marca.css?v=$request_id"></head>';
+		# El tema sigue siempre al sistema: fija themePreference=system y oculta el selector manual (menu de usuario y movil).
+		sub_filter '</head>' '<script>try{localStorage.setItem("themePreference","system")}catch(e){}(function(){var A=["tema","theme","modo de color","colour mode","color mode"],q=0;function h(){q=0;var n=document.querySelectorAll("[role=menuitem],a,button,li");for(var i=0;i<n.length;i++){var t=n[i].textContent.trim().toLowerCase();if(A.indexOf(t)>-1&&(n[i].getAttribute("role")==="menuitem"||t.indexOf("col")>-1))n[i].style.display="none"}}new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(h)}}).observe(document.documentElement,{childList:true,subtree:true})})()</script><link rel="stylesheet" href="/marca/weppa_marca.css?v=$request_id"></head>';
 		sub_filter_once on;
 
 		proxy_pass  http://backend-server;
