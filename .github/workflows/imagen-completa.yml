@@ -1,0 +1,68 @@
+# Imagen completa: Frappe v16 + LMS + weppa_marca con la receta oficial (frappe_docker, imagen layered).
+# A mano, o cuando cambia lms-version.txt. Sin la Mac: publica con GITHUB_TOKEN.
+name: imagen-completa
+on:
+  workflow_dispatch:
+    inputs:
+      lms:
+        description: "Versión de LMS (etiqueta de frappe/lms)"
+        required: false
+  push:
+    branches: [main]
+    paths: ["lms-version.txt"]
+permissions:
+  contents: read
+  packages: write
+env:
+  IMAGEN: ghcr.io/weppa-cloud/frappe-weppa-marca-lms
+  FRAPPE_DOCKER_REF: 5f553cc
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          lms="${{ inputs.lms }}"; [ -n "$lms" ] || lms="$(cat lms-version.txt)"
+          echo "lms=$lms" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: frappe/frappe_docker
+          ref: ${{ env.FRAPPE_DOCKER_REF }}
+          path: frappe_docker
+      - name: Liberar disco (la imagen pesa 7,6 GB sin comprimir)
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
+          df -h / | tail -1
+      - name: apps.json
+        run: |
+          cat > frappe_docker/apps.json <<EOF
+          [
+            {"url": "https://github.com/frappe/payments", "branch": "version-16"},
+            {"url": "https://github.com/frappe/lms", "branch": "${{ steps.v.outputs.lms }}"},
+            {"url": "https://github.com/weppa-cloud/frappe-weppa-marca", "branch": "main"}
+          ]
+          EOF
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: frappe_docker
+          file: frappe_docker/images/layered/Containerfile
+          push: true
+          secret-files: apps_json=frappe_docker/apps.json
+          build-args: |
+            FRAPPE_PATH=https://github.com/frappe/frappe
+            FRAPPE_BRANCH=version-16
+            CACHE_BUST=${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/weppa-cloud/frappe-weppa-marca
+            org.opencontainers.image.licenses=AGPL-3.0-or-later
+          tags: |
+            ${{ env.IMAGEN }}:${{ steps.v.outputs.lms }}
+            ${{ env.IMAGEN }}:${{ steps.v.outputs.lms }}-${{ github.sha }}
