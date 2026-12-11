@@ -204,24 +204,38 @@ def main():
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }}
 
 /* Tokens del visor, ya resueltos por tema. */
-html {{
+html:root {{
 {bloque(0)}
 }}
-html[data-theme="dark"] {{
+html:root[data-theme="dark"] {{
 {bloque(1)}
 }}
 
-/* Mapa a las variables de frappe-ui. `html` sube la especificidad sobre :root y [data-theme="dark"] de frappe-ui. */
-html,
-html[data-theme="dark"] {{
+/* Mapa a las variables de frappe-ui. `html:root` sube la especificidad sobre :root y [data-theme="dark"] de frappe-ui. */
+html:root,
+html:root[data-theme="dark"] {{
 {mapa}
 }}
 
 /* Tipografía: Nunito Sans en la interfaz, Outfit en los títulos. */
 html, body, button, input, select, textarea, .font-sans {{ font-family: var(--weppa-font-sans); }}
-h1, h2, h3, .font-display {{ font-family: var(--weppa-font-display); letter-spacing: -0.015em; }}
+h1, h2, h3, [class*="text-3xl"], [class*="text-2xl"], [class*="text-xl"], .font-display {{ font-family: var(--weppa-font-display); letter-spacing: -0.015em; }}
 code, pre, kbd, samp, .font-mono {{ font-family: var(--weppa-font-mono); }}
 html {{ -webkit-font-smoothing: antialiased; }}
+
+/* Avance de un curso o una lección: lo completado y el progreso van en --color-ok, como en el visor. */
+[role="progressbar"] > .bg-surface-gray-10,
+.h-1 > .bg-surface-gray-10 {{ background-color: var(--weppa-color-ok); }}
+
+/* Botón principal: el halo de lo activo del visor (solo se ve en oscuro). */
+button.bg-surface-gray-10, a.bg-surface-gray-10 {{ box-shadow: var(--weppa-shadow-glow); }}
+
+/* Enlaces del contenido de una lección (sin clase) = acento. */
+a:not([class]) {{ color: var(--weppa-color-accent); }}
+
+/* Bloques de código de una lección: el color de la consola del visor. */
+pre.codeBoxHolder {{ background-color: var(--weppa-color-console) !important; }}
+.codeBoxHolder .codeBoxTextArea {{ background-color: var(--weppa-color-console) !important; color: var(--weppa-color-on-console); border-radius: var(--weppa-radius-md); }}
 """
     destino = RAIZ / "weppa_marca" / "public" / "css" / "weppa_marca.css"
     destino.write_text(css)
