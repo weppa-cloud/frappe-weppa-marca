@@ -285,10 +285,10 @@ html:root[data-theme="dark"] {
   --ink-orange-5: var(--weppa-color-problem);
   --outline-orange-5: var(--weppa-color-problem);
   --radius-4: var(--weppa-radius-sm);
-  --radius-5: var(--weppa-radius-sm);
-  --radius-6: var(--weppa-radius-md);
-  --radius-7: var(--weppa-radius-lg);
-  --radius-8: var(--weppa-radius-xl);
+  --radius-5: var(--weppa-radius-md);
+  --radius-6: var(--weppa-radius-xl);
+  --radius-7: var(--weppa-radius-2xl);
+  --radius-8: var(--weppa-radius-2xl);
   --elevation-md: var(--weppa-shadow-card);
   --elevation-lg: var(--weppa-shadow-card);
   --elevation-xl: var(--weppa-shadow-raised);

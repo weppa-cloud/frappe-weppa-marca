@@ -98,11 +98,12 @@ familia("red", "color-fail", "color-fail-soft", "color-fail-wash")
 for c in ("amber", "yellow", "orange"):
     familia(c, "color-problem", "color-problem-soft", "color-problem-wash")
 
-# Radios: del visor (sm 10, md 16, lg 18, xl 24). Los de 0 a 3 y los de píldora no se tocan.
-poner("radius-4 radius-5", v("radius-sm"))
-poner("radius-6", v("radius-md"))
-poner("radius-7", v("radius-lg"))
-poner("radius-8", v("radius-xl"))
+# Radios: del visor (sm 10, md 16, xl 24, 2xl 28). Los de 0 a 3 y los de píldora no se tocan. Los botones y el menú
+# (radius-4) quedan en sm; los campos y las tarjetas (radius-5) en md; las hojas grandes en xl y 2xl.
+poner("radius-4", v("radius-sm"))
+poner("radius-5", v("radius-md"))
+poner("radius-6", v("radius-xl"))
+poner("radius-7 radius-8", v("radius-2xl"))
 # Sombras de lo que flota.
 poner("elevation-md elevation-lg", v("shadow-card"))
 poner("elevation-xl elevation-2xl", v("shadow-raised"))
