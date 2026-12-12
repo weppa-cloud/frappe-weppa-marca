@@ -14,9 +14,4 @@ La misma línea de `sub_filter` inyecta un `<script>` que fija `localStorage.the
 
 ## Español de la academia
 
-`weppa_marca/locale/es.po` trae las 3648 cadenas de LMS v16.7.0 en español (base: `lms/locale/es.po` de frappe/lms, 2445 cadenas; las 1203 que faltaban se tradujeron aquí; «Batch» = «grupo» en todo el archivo). Frappe v16 junta las traducciones de **todas** las apps instaladas por texto fuente, así que el .po de weppa_marca también cubre las cadenas de LMS: no hacen falta registros `Translation`. Frappe lee el `.mo`, no el `.po`: después de cambiar el .po, dentro del backend (`/home/frappe/frappe-bench`):
-
-    bench --site <sitio> execute frappe.gettext.translate.compile_translations --kwargs "{'target_app':'weppa_marca','locale':'es','force':True}"
-    bench --site <sitio> clear-cache
-
-El .mo queda en `sites/assets/locale/es/LC_MESSAGES/` (volumen compartido). Validar antes de subir: `python3 scripts/validar_po.py weppa_marca/locale/es.po` (mismos marcadores en origen y traducción, sin vacías, `msgfmt --check`).
+`weppa_marca/locale/es.po` trae las 3648 cadenas de LMS v16.7.0 en español (base: `lms/locale/es.po` de frappe/lms, 2445 cadenas; las 1203 que faltaban se tradujeron aquí; «Batch» = «grupo» en todo el archivo). Frappe v16 junta las traducciones de **todas** las apps instaladas por texto fuente, así que el .po de weppa_marca también cubre las cadenas de LMS: no hacen falta registros `Translation`. Frappe lee el `.mo`, no el `.po`. La imagen lo compila al construirse (ver `Dockerfile`): tras cambiar el `.po`, despliega la imagen nueva. No lo compiles a mano en el contenedor: `sites/assets` es un enlace a la capa de la imagen, **no** al volumen compartido, y el `.mo` se pierde al recrear el pod. Validar antes de subir: `python3 scripts/validar_po.py weppa_marca/locale/es.po` (mismos marcadores en origen y traducción, sin vacías, `msgfmt --check`).
