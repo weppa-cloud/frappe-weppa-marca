@@ -10,6 +10,6 @@ RUN cd /home/frappe/frappe-bench \
  && chmod -R g=u apps/weppa_marca \
  && ./env/bin/pip install --no-cache-dir --no-deps -e apps/weppa_marca \
  && ln -s /home/frappe/frappe-bench/apps/weppa_marca/weppa_marca/public assets/weppa_marca \
- && ls -1 apps > sites/apps.txt \
+ && ls -1 apps > sites/apps.txt && rm -rf sites/assets && ln -s ../assets sites/assets \
  && bench compile-po-to-mo --app weppa_marca --locale es --force \
  && test -f assets/locale/es/LC_MESSAGES/weppa_marca.mo
