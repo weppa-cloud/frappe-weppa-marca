@@ -1,0 +1,55 @@
+/* Temario con miniaturas y banner. Aparte de weppa_marca.css, que se genera. */
+[data-testid="outline-lesson"][data-wm] { gap: 14px; }
+[data-testid="outline-lesson"][data-wm]::before {
+	content: attr(data-wm-signo);
+	flex: none;
+	width: 128px;
+	height: 72px;
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	font-size: 24px;
+	background: var(--wm-video, none) center / cover no-repeat, linear-gradient(135deg, var(--wm-a, #0e7490), var(--wm-b, #15803d));
+}
+[data-wm-clase="video"] { --wm-a: #1d4ed8; --wm-b: #7c3aed; }
+[data-wm-clase="cuestionario"] { --wm-a: #b45309; --wm-b: #be123c; }
+[data-wm-clase="tarea"] { --wm-a: #7c3aed; --wm-b: #be185d; }
+[data-testid="outline-lesson"][data-wm] [data-wm-n] { font-size: 15px; font-weight: 600; }
+[data-testid="outline-lesson"][data-wm] [data-wm-n] > [class*="lucide-"]:first-child { display: none; }
+[data-testid="outline-lesson"][data-wm] [data-wm-n]::before { content: attr(data-wm-n); white-space: pre; }
+[data-testid="outline-lesson"][data-wm] [data-wm-tipo]::after {
+	content: attr(data-wm-tipo);
+	display: block;
+	margin-top: 4px;
+	font-size: 12.5px;
+	opacity: 0.65;
+}
+@media (max-width: 640px) {
+	[data-testid="outline-lesson"][data-wm] { padding-inline-start: 12px; }
+	[data-testid="outline-lesson"][data-wm]::before { width: 88px; height: 50px; font-size: 18px; }
+}
+.wm-banner {
+	display: block;
+	margin: 18px 4px 8px;
+	padding: 14px;
+	border-radius: 14px;
+	background: linear-gradient(140deg, #1d4ed8, #0e7490);
+	color: #fff;
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+.wm-banner-titulo { display: block; font-size: 14px; margin-bottom: 4px; }
+.wm-banner-texto { opacity: 0.9; margin: 0; }
+.wm-banner-boton {
+	display: block;
+	margin-top: 10px;
+	padding: 6px;
+	border-radius: 8px;
+	background: #fff;
+	color: #0b2a66;
+	font-weight: 700;
+	text-align: center;
+}
+nav[data-slot="sidebar"][data-state="collapsed"] .wm-banner { display: none; }
