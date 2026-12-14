@@ -6,6 +6,7 @@ sobrevive a las actualizaciones de LMS mientras la ruta `_lms` no cambie de nomb
 """
 
 import hashlib
+import json
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -16,27 +17,43 @@ from frappe.website.page_renderers.template_page import TemplatePage
 from weppa_marca import __version__
 from weppa_marca.colores import COLORES
 
-CSS = Path(__file__).parent / "public" / "css" / "weppa_marca.css"
+PUBLIC = Path(__file__).parent / "public"
 THEME_COLOR = re.compile(r"""<meta\s+name=["']theme-color["'][^>]*>\s*""", re.I)
 
 
-@lru_cache(maxsize=1)
-def _version_css():
+@lru_cache(maxsize=8)
+def _version(ruta):
 	try:
-		return hashlib.sha1(CSS.read_bytes()).hexdigest()[:10]
+		return hashlib.sha1((PUBLIC / ruta).read_bytes()).hexdigest()[:10]
 	except OSError:
 		return __version__
 
 
+def _asset(ruta):
+	return f"/assets/weppa_marca/{ruta}?v={_version(ruta)}"
+
+
+def _banner():
+	"""Banner del menú: `bench --site SITIO set-config -p weppa_banner '{...}'`. Sin clave, no hay banner."""
+	banner = frappe.conf.get("weppa_banner")
+	if not isinstance(banner, dict) or not banner.get("titulo"):
+		return ""
+	datos = {k: str(banner.get(k) or "") for k in ("titulo", "texto", "boton", "enlace")}
+	# "<" escapado: un texto con </script> no puede cerrar la etiqueta.
+	return f"<script>window.weppaBanner={json.dumps(datos).replace('<', chr(92) + 'u003c')}</script>"
+
+
 def inyectar(html: str) -> str:
 	"""Devuelve el HTML con el CSS, las fuentes y el theme-color de Weppa antes de </head>."""
-	v = _version_css()
 	bloque = (
 		f'<meta name="theme-color" content="{COLORES["claro"]["paper"]}" media="(prefers-color-scheme: light)">'
 		f'<meta name="theme-color" content="{COLORES["oscuro"]["paper"]}" media="(prefers-color-scheme: dark)">'
 		'<link rel="preload" href="/assets/weppa_marca/fonts/NunitoSans-latin.woff2" as="font" type="font/woff2" crossorigin>'
 		'<link rel="preload" href="/assets/weppa_marca/fonts/Outfit-latin.woff2" as="font" type="font/woff2" crossorigin>'
-		f'<link rel="stylesheet" href="/assets/weppa_marca/css/weppa_marca.css?v={v}">'
+		f'<link rel="stylesheet" href="{_asset("css/weppa_marca.css")}">'
+		f'<link rel="stylesheet" href="{_asset("css/temario.css")}">'
+		f'{_banner()}'
+		f'<script defer src="{_asset("js/weppa_marca.js")}"></script>'
 	)
 	html = THEME_COLOR.sub("", html)
 	return html.replace("</head>", bloque + "</head>", 1)

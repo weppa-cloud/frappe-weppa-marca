@@ -9,6 +9,13 @@ App de [Frappe](https://frappe.io) que pone la marca de Weppa en la academia de 
 - **Un `page_renderer`** que agrega el CSS y el `theme-color` al HTML de LMS sin copiarlo (el SPA de LMS no carga `web_include_css`).
 - **Un manifiesto PWA** en español y con el color de Weppa (`override_whitelisted_methods` sobre `lms.lms.api.get_pwa_manifest`).
 
+- **Temario con miniaturas** en la página del curso: número, tipo y portada del video (solo si quien mira puede ver la lección).
+- **Banner del menú**, apagado por defecto. Se enciende sin reconstruir la imagen:
+  `bench --site SITIO set-config -p weppa_banner '{"titulo": "…", "texto": "…", "boton": "…", "enlace": "https://…"}'`
+  y se apaga con `"titulo": ""`.
+
+Estas dos dependen del HTML de LMS: revisarlas en cada actualización.
+
 ## Instalar
 
 Va después de LMS en el `apps.json` de la imagen:
