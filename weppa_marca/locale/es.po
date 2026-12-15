@@ -19586,3 +19586,127 @@ msgstr "Hecho con {0}"
 #: frappe/www/login.html
 msgid "Don't have an account?"
 msgstr "¿No tienes una cuenta?"
+
+#: weppa_marca/renderer.py api.py
+msgid "Weppa Academy"
+msgstr "Academia Weppa"
+
+#: weppa_marca/instalar.js
+msgid "Install the app"
+msgstr "Instalar la app"
+
+#: weppa_marca/instalar.js
+msgid "Get the academy as an app on your phone"
+msgstr "Lleva la academia como app en tu celular"
+
+#: weppa_marca/instalar.js
+msgid "To install the app on iPhone: tap Share, then “Add to Home Screen”."
+msgstr "Para instalar la app en iPhone: toca Compartir y luego «Añadir a pantalla de inicio»."
+
+#: weppa_marca/instalar.js
+msgid "Install app"
+msgstr "Instalar app"
+
+#: weppa_marca/academia.js
+msgid "Continue where you left off"
+msgstr "Continúa donde quedaste"
+
+#: weppa_marca/academia.js
+msgid "One week in a row"
+msgstr "Una semana seguida"
+
+#: weppa_marca/academia.js
+msgid "{0} weeks in a row"
+msgstr "{0} semanas seguidas"
+
+#: weppa_marca/academia.js
+msgid "This week already counts"
+msgstr "Esta semana ya cuenta"
+
+#: weppa_marca/academia.js
+msgid "Do a lesson this week to keep it"
+msgstr "Haz una lección esta semana para no perderla"
+
+#: weppa_marca/academia.js
+msgid "Put it to work and check it"
+msgstr "Ponlo a trabajar y compruébalo"
+
+#: weppa_marca/academia.js
+msgid "Deploy your app"
+msgstr "Despliega tu app"
+
+#: weppa_marca/academia.js
+msgid "The wizard opens pre-filled. You confirm and see the price first."
+msgstr "Se abre el asistente ya relleno. Tú confirmas y ves el precio antes."
+
+#: weppa_marca/academia.js
+msgid "Deploy ↗"
+msgstr "Desplegar ↗"
+
+#: weppa_marca/academia.js
+msgid "Connect your agent"
+msgstr "Conecta tu agente"
+
+#: weppa_marca/academia.js
+msgid "Copy the instruction and paste it into Claude, ChatGPT or Codex."
+msgstr "Copia la instrucción y pégala en Claude, ChatGPT o Codex."
+
+#: weppa_marca/academia.js
+msgid "Copy instruction"
+msgstr "Copiar instrucción"
+
+#: weppa_marca/academia.js
+msgid "Copied ✓"
+msgstr "Copiada ✓"
+
+#: weppa_marca/academia.js
+msgid "Copy this message:"
+msgstr "Copia este mensaje:"
+
+#: weppa_marca/academia.js
+msgid "Hand in what you built"
+msgstr "Entrega lo que hiciste"
+
+#: weppa_marca/academia.js
+msgid "Paste the address of your app."
+msgstr "Pega la dirección de tu app."
+
+#: weppa_marca/academia.js
+msgid "https://my-app.example.com"
+msgstr "https://mi-app.ejemplo.co"
+
+#: weppa_marca/academia.js
+msgid "Your app address"
+msgstr "Dirección de tu app"
+
+#: weppa_marca/academia.js
+msgid "Hand in"
+msgstr "Entregar"
+
+#: weppa_marca/academia.js
+msgid "Type an address that starts with https://"
+msgstr "Escribe una dirección que empiece por https://"
+
+#: weppa_marca/academia.js
+msgid "Handed in ✓"
+msgstr "Entregado ✓"
+
+#: weppa_marca/academia.js
+msgid "Could not hand in. Try again."
+msgstr "No se pudo entregar. Inténtalo otra vez."
+
+#: weppa_marca/academia.js
+msgid "No connection. Try again."
+msgstr "Sin conexión. Inténtalo otra vez."
+
+#: weppa_marca/academia.js
+msgid "One action to finish"
+msgstr "Una acción para terminar"
+
+#: weppa_marca/academia.js
+msgid "Two actions to finish"
+msgstr "Dos acciones para terminar"
+
+#: weppa_marca/academia.js
+msgid "Three actions to finish"
+msgstr "Tres acciones para terminar"
