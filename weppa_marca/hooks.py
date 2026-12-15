@@ -1,7 +1,7 @@
 app_name = "weppa_marca"
-app_title = "Weppa Marca"
+app_title = "Academia Weppa"
 app_publisher = "Weppa LLC"
-app_description = "Marca de Weppa para la academia (Frappe LMS)"
+app_description = "Academia Weppa: marca, temario y acciones para Frappe LMS"
 app_license = "AGPL-3.0-or-later"
 
 required_apps = ["lms"]
