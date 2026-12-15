@@ -1,0 +1,41 @@
+/* Arreglos de la vista pública. Aparte de weppa_marca.css, que se genera.
+   Carga en el SPA de LMS (renderer.py) y en las páginas de Frappe, como /login (web_include_css). */
+
+/* Sin «Built on Frappe». */
+.web-footer, .footer-powered, a[href*="frappeframework.com"] { display: none !important; }
+
+/* Lo que oculta arreglos.js (solo en pantalla; los datos no se tocan). */
+[data-wm-oculto] { display: none !important; }
+
+/* Estadísticas: el enlace solo lo ve un administrador (`data-wm-admin` lo pone el servidor). */
+html:not([data-wm-admin]) a[href$="/statistics"],
+html:not([data-wm-admin]) a[href$="/statistics/"] { display: none !important; }
+
+/* «Iniciar sesión» en una línea. */
+.wm-nopartir { white-space: nowrap; }
+
+/* Login (página de Frappe): campos y botones de 44 px. */
+.for-login .form-control, .for-forgot .form-control, .for-signup .form-control,
+.for-login-with-email-link .form-control, .page-card .es-button { min-height: 44px; }
+
+/* Móvil: objetivos táctiles de al menos 44 px. */
+@media (max-width: 767px) {
+	#app button:not([data-wm-oculto]), #app [role="button"], #app select,
+	#app input:not([type="checkbox"]):not([type="radio"]), #app [data-slot="sidebar-item"] { min-height: 44px; }
+	#app button:not([data-wm-oculto]):not(:has(> .lucide-chevron-down)) { min-width: 44px; }
+
+	/* Un solo CTA fijo, encima de la barra inferior. */
+	.wm-cta {
+		position: fixed; inset-inline: 0; bottom: var(--wm-nav-h, 0px); z-index: 40;
+		padding: 10px 16px; background: var(--weppa-color-paper, #fff);
+		border-top: 1px solid var(--weppa-color-rule, #ddd);
+		transition: transform .15s ease;
+	}
+	.wm-cta button {
+		width: 100%; min-height: 48px; border: 0; border-radius: var(--weppa-radius-sm, 10px);
+		background: var(--weppa-color-accent-fill, #2f5fd0); color: var(--weppa-color-on-accent, #fff);
+		font: 700 16px var(--weppa-font-sans, system-ui);
+	}
+	.wm-cta.wm-cta-oculta { transform: translateY(150%); visibility: hidden; pointer-events: none; }
+}
+@media (min-width: 768px) { .wm-cta { display: none; } }

@@ -19,6 +19,9 @@ App de [Frappe](https://frappe.io) que pone la marca de Weppa en la academia de 
   `bench --site SITIO set-config -p weppa_acciones '{"CURSO/1-3": {"despliegue": {"receta": "SLUG", "nombre": "mi-app"}, "conecta": true, "entrega": "ID-DE-LMS-ASSIGNMENT"}}'`
   Ejemplo del módulo 2 (receta elegida por el fundador): `{"despliegue": {"receta": "app-n8n", "nombre": "mi-n8n"}}`. El curso, el número de lección y el ID de la tarea los pone quien lo corre; no hay otros slugs en el repo. Cada paso es opcional. La entrega crea una *LMS Assignment Submission* nativa (la tarea debe ser de tipo URL), así que se califica y cuenta en la racha como cualquier tarea. La dirección del visor (`/apps/new?recipe=&name=&size=`) y el mensaje de conexión salen de weppa-app (`apps/new/page.tsx`, `agent-connect-copy.ts`); si cambian allá, cambian aquí.
 
+- **Arreglos de la vista pública** (`arreglos.css`, `arreglos.js`, `tema.js`, `renderer.py`): sin «Built on Frappe»; el login sigue el tema del sistema (como el SPA); `/lms/statistics` solo para `System Manager` y `Moderator` (el servidor redirige al catálogo; el enlace no se pinta); al visitante se le oculta la insignia «Publicado», «Administrator» como instructor, inscritos por debajo de `weppa_minimo_inscritos` (20 por defecto, `set-config -p weppa_minimo_inscritos N`) y la estrella en 0; objetivos táctiles de 44 px en móvil; un CTA fijo «Inscribirme gratis» en el curso gratuito; descripción de la academia cuando LMS no trae una. Solo oculta en pantalla: no cambia datos.
+- **Idioma:** ningún texto se fija en español. Las cadenas nuevas son msgid en inglés (`__()`, `_()`) con su traducción en `locale/es.po`; cada usuario ve su idioma. El `.mo` se compila en la imagen.
+
 Las dos últimas, el temario y el banner dependen del HTML de LMS: revisarlas en cada actualización.
 
 ## Instalar

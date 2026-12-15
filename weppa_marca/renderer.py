@@ -6,12 +6,15 @@ sobrevive a las actualizaciones de LMS mientras la ruta `_lms` no cambie de nomb
 """
 
 import hashlib
+import html as _html
 import json
 import re
 from functools import lru_cache
 from pathlib import Path
 
 import frappe
+from frappe import _
+from frappe.website.page_renderers.redirect_page import RedirectPage
 from frappe.website.page_renderers.template_page import TemplatePage
 
 from weppa_marca import __version__
@@ -62,6 +65,35 @@ def _acciones():
 	return f"<script>window.weppaAcciones={json.dumps(datos).replace('<', chr(92) + 'u003c')}</script>"
 
 
+# Quien administra la academia ve las estadísticas y la insignia «Publicado»; el visitante no.
+ROLES_ADMIN = {"System Manager", "Moderator"}
+DESCRIPCION_META = "Learn to work with your Weppa agent, with lessons, exercises and progress."
+META_DESCRIPCION = re.compile(r"""<meta\s+[^>]*name=["']description["'][^>]*>\s*""", re.I)
+META_VACIA = re.compile(r"""content=["']\s*["']""", re.I)
+
+
+def es_admin() -> bool:
+	return frappe.session.user == "Administrator" or bool(ROLES_ADMIN & set(frappe.get_roles()))
+
+
+def _acceso():
+	"""Marca el HTML para el CSS/JS de arreglos y fija el mínimo de inscritos visibles (`weppa_minimo_inscritos`, 20)."""
+	minimo = frappe.conf.get("weppa_minimo_inscritos")
+	minimo = minimo if isinstance(minimo, int) and minimo >= 0 else 20
+	marca = 'document.documentElement.setAttribute("data-wm-admin","1");' if es_admin() else ""
+	return f"<script>{marca}window.weppaOculto={{minimoInscritos:{minimo}}}</script>"
+
+
+def _descripcion(html: str) -> str:
+	"""Si la página no trae descripción (catálogo: LMS Settings la deja vacía), pone la de la academia, traducida."""
+	previa = META_DESCRIPCION.search(html)
+	if previa and not META_VACIA.search(previa.group(0)):
+		return html
+	texto = _html.escape(_(DESCRIPCION_META), quote=True)
+	nueva = f'<meta name="description" content="{texto}"><meta property="og:description" content="{texto}">'
+	return META_DESCRIPCION.sub("", html, count=1).replace("</head>", nueva + "</head>", 1)
+
+
 def inyectar(html: str) -> str:
 	"""Devuelve el HTML con el CSS, las fuentes y el theme-color de Weppa antes de </head>."""
 	bloque = (
@@ -72,12 +104,15 @@ def inyectar(html: str) -> str:
 		f'<link rel="stylesheet" href="{_asset("css/weppa_marca.css")}">'
 		f'<link rel="stylesheet" href="{_asset("css/temario.css")}">'
 		f'<link rel="stylesheet" href="{_asset("css/academia.css")}">'
+		f'<link rel="stylesheet" href="{_asset("css/arreglos.css")}">'
+		f'{_acceso()}'
 		f'{_banner()}'
 		f'{_acciones()}'
 		f'<script defer src="{_asset("js/weppa_marca.js")}"></script>'
 		f'<script defer src="{_asset("js/academia.js")}"></script>'
+		f'<script defer src="{_asset("js/arreglos.js")}"></script>'
 	)
-	html = THEME_COLOR.sub("", html)
+	html = _descripcion(THEME_COLOR.sub("", html))
 	return html.replace("</head>", bloque + "</head>", 1)
 
 
@@ -86,6 +121,11 @@ class WeppaLmsRenderer(TemplatePage):
 		return self.path == "_lms" and super().can_render()
 
 	def render(self):
+		# /lms/statistics es solo para administradores: el visitante vuelve al catálogo.
+		if (frappe.form_dict.get("app_path") or "").strip("/") == "statistics" and not es_admin():
+			destino = f"{frappe.request.path.rstrip('/').rsplit('/', 1)[0] or '/lms'}/courses"
+			frappe.flags.redirect_location = destino
+			return RedirectPage(destino, 302).render()
 		html = inyectar(self.get_html())
 		html = self.add_csrf_token(html)
 		return self.build_response(html)

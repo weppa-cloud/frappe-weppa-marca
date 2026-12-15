@@ -3,12 +3,13 @@
 import json
 
 import frappe
+from frappe import _
 from werkzeug.wrappers import Response
 
 from lms.lms.api import get_pwa_manifest as get_pwa_manifest_lms
 from weppa_marca.colores import COLORES
 
-DESCRIPCION = "Aprende a trabajar con tu agente de Weppa, con lecciones, ejercicios y avance."
+DESCRIPCION = "Learn to work with your Weppa agent, with lessons, exercises and progress."
 
 
 # nosemgrep: security.guest-whitelisted-method - igual que el de LMS: el manifiesto es público y solo lee la marca de Website Settings.
@@ -17,8 +18,8 @@ def get_pwa_manifest():
 	respuesta = get_pwa_manifest_lms()
 	manifiesto = json.loads(respuesta.get_data(as_text=True))
 	manifiesto.update(
-		description=DESCRIPCION,
-		lang="es",
+		description=_(DESCRIPCION),
+		lang=frappe.local.lang,
 		theme_color=COLORES["claro"]["paper"],
 		background_color=COLORES["claro"]["paper"],
 	)
