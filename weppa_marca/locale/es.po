@@ -3983,7 +3983,7 @@ msgstr "Lección del curso"
 
 #: lms/www/_lms.py:133
 msgid "Course List"
-msgstr "Lista de cursos"
+msgstr "Cursos"
 
 #: lms/lms/report/course_progress_summary/course_progress_summary.py:58
 msgid "Course Name"
@@ -19550,3 +19550,39 @@ msgstr "{} aprobados"
 #, python-brace-format
 msgid "{} Published"
 msgstr "{} Publicado"
+
+#: weppa_marca/arreglos.js
+msgid "Enroll me for free"
+msgstr "Inscribirme gratis"
+
+#: weppa_marca/weppa_marca.js
+msgid "Reading"
+msgstr "Lectura"
+
+#: weppa_marca/weppa_marca.js
+msgid "Code exercise"
+msgstr "Ejercicio de código"
+
+#: weppa_marca/weppa_marca.js
+msgid "One action"
+msgstr "Una acción"
+
+#: weppa_marca/weppa_marca.js
+msgid "Two actions"
+msgstr "Dos acciones"
+
+#: weppa_marca/weppa_marca.js
+msgid "Three actions"
+msgstr "Tres acciones"
+
+#: weppa_marca/renderer.py weppa_marca/api.py
+msgid "Learn to work with your Weppa agent, with lessons, exercises and progress."
+msgstr "Aprende a trabajar con tu agente de Weppa, con lecciones, ejercicios y avance."
+
+#: frappe/templates/includes/footer/footer_powered.html
+msgid "Built on {0}"
+msgstr "Hecho con {0}"
+
+#: frappe/www/login.html
+msgid "Don't have an account?"
+msgstr "¿No tienes una cuenta?"
