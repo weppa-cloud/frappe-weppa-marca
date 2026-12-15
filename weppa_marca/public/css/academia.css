@@ -1,0 +1,49 @@
+/* Portada del alumno y acciones dentro de la lección. Aparte de weppa_marca.css, que se genera. */
+.wm-continuar {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px;
+	margin-top: 20px; padding: 16px 18px;
+	border: 1px solid var(--weppa-color-rule); border-radius: 14px;
+	background: var(--weppa-color-accent-wash);
+}
+.wm-continuar-texto { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.wm-continuar-etiqueta { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
+.wm-continuar-leccion { font-size: 18px; line-height: 1.3; }
+.wm-continuar-curso { font-size: 13px; opacity: .7; }
+.wm-barra { height: 6px; margin-top: 8px; border-radius: 99px; background: var(--weppa-color-rule); overflow: hidden; }
+.wm-barra-lleno { height: 100%; background: var(--color-ok, var(--weppa-color-accent-fill)); border-radius: 99px; }
+.wm-racha { display: flex; flex-direction: column; font-size: 13px; text-align: end; }
+.wm-racha strong { font-size: 15px; }
+.wm-racha span { opacity: .7; }
+
+.wm-boton {
+	flex: none; display: inline-block; padding: 9px 16px; border: 1px solid transparent; border-radius: 10px;
+	background: var(--weppa-color-accent-fill); color: #fff; font: inherit; font-weight: 600; font-size: 14px;
+	text-decoration: none; cursor: pointer;
+}
+.wm-boton:hover { filter: brightness(1.08); }
+.wm-boton:disabled { opacity: .6; cursor: default; }
+.wm-boton-borde { background: transparent; color: inherit; border-color: var(--weppa-color-edge); }
+
+.wm-acciones { margin: 32px 20px 0; max-width: 760px; }
+.wm-acciones-titulo { font-size: 22px; font-weight: 700; margin: 0; }
+.wm-acciones-sub { margin: 4px 0 16px; opacity: .7; font-size: 14px; }
+.wm-paso {
+	display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 16px;
+	border: 1px solid var(--weppa-color-rule); border-radius: 14px;
+}
+.wm-paso-n {
+	flex: none; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+	background: var(--weppa-color-accent-fill); color: #fff; font-weight: 700;
+}
+.wm-paso-cuerpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wm-paso-cuerpo > span { font-size: 13px; opacity: .7; }
+.wm-paso-cuerpo > .wm-aviso { opacity: 1; min-height: 1em; }
+.wm-campo {
+	width: 100%; margin-top: 8px; padding: 9px 12px; font: inherit; font-size: 14px;
+	border: 1px solid var(--weppa-color-edge); border-radius: 10px; background: transparent; color: inherit;
+}
+@media (max-width: 640px) {
+	.wm-paso { flex-wrap: wrap; }
+	.wm-paso .wm-boton { width: 100%; text-align: center; }
+	.wm-racha { text-align: start; }
+}

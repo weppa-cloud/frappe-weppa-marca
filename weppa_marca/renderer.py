@@ -43,6 +43,25 @@ def _banner():
 	return f"<script>window.weppaBanner={json.dumps(datos).replace('<', chr(92) + 'u003c')}</script>"
 
 
+VISOR = "https://visor.weppa.co"
+MCP = "https://mcp.weppa.co/mcp"
+# Mensaje corto para conectar el agente: es `connectMessage` de weppa-app (src/lib/i18n/agent-connect-copy.ts).
+MENSAJE_CONEXION = f"Lee {MCP} y conéctame a Weppa."
+
+
+def _acciones():
+	"""Bloque de acciones dentro de una lección: `bench --site SITIO set-config -p weppa_acciones '{...}'`.
+
+	Clave: `curso/N-M` (curso y número de lección, como en la URL). Valor, todo opcional:
+	`titulo`, `subtitulo`, `despliegue` {`receta`, `nombre`, `tamano`}, `conecta` (true) y
+	`entrega` (nombre de la LMS Assignment de tipo URL). Sin clave para la lección, no hay bloque."""
+	acciones = frappe.conf.get("weppa_acciones")
+	if not isinstance(acciones, dict) or not acciones:
+		return ""
+	datos = {"visor": VISOR, "mensaje": MENSAJE_CONEXION, "lecciones": acciones}
+	return f"<script>window.weppaAcciones={json.dumps(datos).replace('<', chr(92) + 'u003c')}</script>"
+
+
 def inyectar(html: str) -> str:
 	"""Devuelve el HTML con el CSS, las fuentes y el theme-color de Weppa antes de </head>."""
 	bloque = (
@@ -52,8 +71,11 @@ def inyectar(html: str) -> str:
 		'<link rel="preload" href="/assets/weppa_marca/fonts/Outfit-latin.woff2" as="font" type="font/woff2" crossorigin>'
 		f'<link rel="stylesheet" href="{_asset("css/weppa_marca.css")}">'
 		f'<link rel="stylesheet" href="{_asset("css/temario.css")}">'
+		f'<link rel="stylesheet" href="{_asset("css/academia.css")}">'
 		f'{_banner()}'
+		f'{_acciones()}'
 		f'<script defer src="{_asset("js/weppa_marca.js")}"></script>'
+		f'<script defer src="{_asset("js/academia.js")}"></script>'
 	)
 	html = THEME_COLOR.sub("", html)
 	return html.replace("</head>", bloque + "</head>", 1)

@@ -14,7 +14,12 @@ App de [Frappe](https://frappe.io) que pone la marca de Weppa en la academia de 
   `bench --site SITIO set-config -p weppa_banner '{"titulo": "…", "texto": "…", "boton": "…", "enlace": "https://…"}'`
   y se apaga con `"titulo": ""`.
 
-Estas dos dependen del HTML de LMS: revisarlas en cada actualización.
+- **Portada del alumno** (`academia.py` + `academia.js`): tarjeta «Continúa donde quedaste» (la matrícula sin terminar más reciente, respetando el candado de lecciones de LMS) y **racha semanal** (semanas seguidas con actividad). LMS 16.7 ya trae la racha *diaria* y las tarjetas «Mis cursos»; esto no las reemplaza.
+- **Acciones dentro de la lección**: bloque «Ponlo a trabajar y compruébalo» con hasta tres pasos (desplegar una app en el visor, copiar el mensaje para conectar el agente, entregar la dirección de la app). Se enciende por lección, sin reconstruir la imagen:
+  `bench --site SITIO set-config -p weppa_acciones '{"CURSO/1-3": {"despliegue": {"receta": "SLUG", "nombre": "mi-app"}, "conecta": true, "entrega": "ID-DE-LMS-ASSIGNMENT"}}'`
+  Cada paso es opcional. La entrega crea una *LMS Assignment Submission* nativa (la tarea debe ser de tipo URL), así que se califica y cuenta en la racha como cualquier tarea. La dirección del visor (`/apps/new?recipe=&name=&size=`) y el mensaje de conexión salen de weppa-app (`apps/new/page.tsx`, `agent-connect-copy.ts`); si cambian allá, cambian aquí.
+
+Las dos últimas, el temario y el banner dependen del HTML de LMS: revisarlas en cada actualización.
 
 ## Instalar
 
