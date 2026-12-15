@@ -1,4 +1,4 @@
-# weppa_marca
+# Academia Weppa (paquete `weppa_marca`)
 
 App de [Frappe](https://frappe.io) que pone la marca de Weppa en la academia de Weppa, hecha con [Frappe LMS](https://github.com/frappe/lms). No es para otros usos: sigue el aspecto del visor de Weppa.
 
