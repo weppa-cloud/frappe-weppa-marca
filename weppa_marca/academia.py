@@ -67,7 +67,7 @@ def resumen():
 	"""Datos de la portada del alumno. Solo lee lo del usuario de la sesión."""
 	usuario = frappe.session.user
 	if usuario == "Guest":
-		frappe.throw(frappe._("Inicia sesión"), frappe.PermissionError)
+		frappe.throw(frappe._("Log in"), frappe.PermissionError)
 	hoy = getdate()
 	fechas = fetch_activity_dates(usuario)
 	return {

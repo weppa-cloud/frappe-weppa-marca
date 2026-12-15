@@ -24,6 +24,10 @@ html:not([data-wm-admin]) a[href$="/statistics/"] { display: none !important; }
 	#app input:not([type="checkbox"]):not([type="radio"]), #app [data-slot="sidebar-item"] { min-height: 44px; }
 	#app button:not([data-wm-oculto]):not(:has(> .lucide-chevron-down)) { min-width: 44px; }
 
+	/* Filtros, Atrás y la barra superior (Atrás a veces es un enlace, no un botón). */
+	#app [data-testid="mobile-filters-button"], #app header button { min-height: 44px !important; min-width: 44px !important; }
+	#app header a[aria-label] { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+
 	/* Un solo CTA fijo, encima de la barra inferior. */
 	.wm-cta {
 		position: fixed; inset-inline: 0; bottom: var(--wm-nav-h, 0px); z-index: 40;
@@ -39,3 +43,17 @@ html:not([data-wm-admin]) a[href$="/statistics/"] { display: none !important; }
 	.wm-cta.wm-cta-oculta { transform: translateY(150%); visibility: hidden; pointer-events: none; }
 }
 @media (min-width: 768px) { .wm-cta { display: none; } }
+
+/* Franja de instalación de la app (instalar.js): en el flujo de la página, sin tapar ni bloquear nada. */
+.wm-instalar {
+	display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 16px;
+	background: var(--weppa-color-accent-soft, #e4f0ff); color: var(--weppa-color-ink, #1a2230);
+	border-bottom: 1px solid var(--weppa-color-rule, #ddd); font: 600 13px/1.3 var(--weppa-font-sans, system-ui);
+}
+.wm-instalar-texto { flex: 1; }
+.wm-instalar-boton, .wm-instalar-cerrar {
+	min-height: 44px; border: 0; border-radius: var(--weppa-radius-sm, 10px); font: inherit; cursor: pointer;
+}
+.wm-instalar-boton { padding: 0 14px; background: var(--weppa-color-accent-fill, #245fd4); color: var(--weppa-color-on-accent, #fff); }
+.wm-instalar-cerrar { min-width: 44px; background: transparent; color: inherit; font-size: 16px; }
+@media (min-width: 768px) { .wm-instalar { display: none; } }

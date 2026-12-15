@@ -69,7 +69,13 @@ def _acciones():
 ROLES_ADMIN = {"System Manager", "Moderator"}
 DESCRIPCION_META = "Learn to work with your Weppa agent, with lessons, exercises and progress."
 META_DESCRIPCION = re.compile(r"""<meta\s+[^>]*name=["']description["'][^>]*>\s*""", re.I)
+APPLE_ICON = re.compile(r"""<link\s+[^>]*rel=["']apple-touch-icon["'][^>]*>\s*""", re.I)
 META_VACIA = re.compile(r"""content=["']\s*["']""", re.I)
+
+
+# Ítems del menú y de la barra inferior que hoy no tienen contenido: solo los ve un administrador
+# (`weppa_menu_oculto`, lista con los nombres de LMS en inglés; `[]` los muestra todos).
+MENU_VACIO = ["Batches", "Jobs", "Job Openings", "Statistics"]
 
 
 def es_admin() -> bool:
@@ -77,11 +83,13 @@ def es_admin() -> bool:
 
 
 def _acceso():
-	"""Marca el HTML para el CSS/JS de arreglos y fija el mínimo de inscritos visibles (`weppa_minimo_inscritos`, 20)."""
+	"""Marca el HTML para el CSS/JS de arreglos: mínimo de inscritos visibles (`weppa_minimo_inscritos`, 20) y menú vacío."""
 	minimo = frappe.conf.get("weppa_minimo_inscritos")
 	minimo = minimo if isinstance(minimo, int) and minimo >= 0 else 20
 	marca = 'document.documentElement.setAttribute("data-wm-admin","1");' if es_admin() else ""
-	return f"<script>{marca}window.weppaOculto={{minimoInscritos:{minimo}}}</script>"
+	menu = frappe.conf.get("weppa_menu_oculto")
+	menu = menu if isinstance(menu, list) and all(isinstance(x, str) for x in menu) else MENU_VACIO
+	return f"<script>{marca}window.weppaOculto={{minimoInscritos:{minimo},menu:{json.dumps(menu).replace('<', chr(92) + 'u003c')}}}</script>"
 
 
 def _descripcion(html: str) -> str:
@@ -92,6 +100,16 @@ def _descripcion(html: str) -> str:
 	texto = _html.escape(_(DESCRIPCION_META), quote=True)
 	nueva = f'<meta name="description" content="{texto}"><meta property="og:description" content="{texto}">'
 	return META_DESCRIPCION.sub("", html, count=1).replace("</head>", nueva + "</head>", 1)
+
+
+def _app_ios() -> str:
+	"""iPhone: ícono de la marca y modo app al «Añadir a pantalla de inicio» (el ícono de LMS trae una ruta relativa rota)."""
+	nombre = _html.escape(_("Weppa Academy"), quote=True)
+	return (
+		f'<link rel="apple-touch-icon" href="{_asset("icons/apple-touch-icon.png")}">'
+		'<meta name="apple-mobile-web-app-capable" content="yes">'
+		f'<meta name="apple-mobile-web-app-title" content="{nombre}">'
+	)
 
 
 def inyectar(html: str) -> str:
@@ -105,6 +123,8 @@ def inyectar(html: str) -> str:
 		f'<link rel="stylesheet" href="{_asset("css/temario.css")}">'
 		f'<link rel="stylesheet" href="{_asset("css/academia.css")}">'
 		f'<link rel="stylesheet" href="{_asset("css/arreglos.css")}">'
+		f'{_app_ios()}'
+		f'<script src="{_asset("js/instalar.js")}"></script>'
 		f'{_acceso()}'
 		f'{_banner()}'
 		f'{_acciones()}'
@@ -112,7 +132,7 @@ def inyectar(html: str) -> str:
 		f'<script defer src="{_asset("js/academia.js")}"></script>'
 		f'<script defer src="{_asset("js/arreglos.js")}"></script>'
 	)
-	html = _descripcion(THEME_COLOR.sub("", html))
+	html = _descripcion(APPLE_ICON.sub("", THEME_COLOR.sub("", html)))
 	return html.replace("</head>", bloque + "</head>", 1)
 
 
